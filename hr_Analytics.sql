@@ -1,0 +1,12 @@
+use hr_analytics;
+select * from eemployees;
+select count(*) as Total_Employees,avg(Age) as Average_Age,avg(MonthlyIncome) as Average_Income,count(case when Attrition='Yes' then 1 end) as Attrition_Count,count(case when Attrition='No' then 1 end) as Worked_Employees,round(count(case when Attrition='No' then 1 end)*100/count(*),2) as Employee_Percentage,avg(JobSatisfaction) as Average_Satisfaction from eemployees;
+select Department,count(case when Attrition='Yes' then 1 end) as Attrition_Count,round(count(case when Attrition='Yes' then 1 end)*100/count(*),2) as Attrition_Percentage from eemployees group by Department order by Attrition_Percentage desc limit 1;
+select JobRole,avg(MonthlyIncome) as Average_Income from eemployees group by JobRole order by Average_Income desc limit 1;
+select EmployeeNumber,Department,JobRole,MonthlyIncome from eemployees order by MonthlyIncome desc limit 5; 
+select case when Age<25 then 'Youmg' when Age between 25 and 35 then'Under 25-35' when Age between 36 and 45 then 'Under 36-45'  when Age between 46 and 55 then '46-55'else'60 Age' end as Age_Categories,Attrition,count(*) as Total_Employees from eemployees group by Age_Categories,Attrition;
+select JobSatisfaction,Attrition,count(*) as Attrition_Count from eemployees group by JobSatisfaction,Attrition;
+select Department,avg(JobSatisfaction) as Average_Satisfaction from eemployees group by Department having avg(JobSatisfaction)<(select avg(JobSatisfaction) from eemployees);
+select case when TotalWorkingYears<5 then 'Under 5 Years' when TotalWorkingYears between 5 and 10 then 'Between 5-10' else 'Above 10 Years' end as Experience_Category,Attrition,count(*) as Total_Employees from eemployees group by Experience_Category,Attrition;
+select JobRole,count(case when Attrition='Yes' then 1 end) as Attrition_Yes,round(count(case when Attrition='Yes' then 1 end)*100/count(*),2) as Attrition_Percentage from eemployees group by JobRole order by Attrition_Percentage desc limit 3;
+select Department,count(*) as Total_Employees,avg(MonthlyIncome) as Average_Income,avg(YearsAtCompany) as Average_Years,avg(JobSatisfaction) as Average_Satisfaction,count(case when Attrition='Yes' then 1 end)as Attrition_Yes,round(count(case when Attrition='Yes' then 1 end)*100/count(*),2) as Attrition_Percentage from eemployees group by Department order by Attrition_Percentage desc;
