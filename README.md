@@ -70,7 +70,6 @@ The project covers the following analyses:
 ### 7. Project Files
 
 - `SQL_Queries.sql` – Contains all SQL queries.
-- `Business_Insights.md` – Contains business interpretations.
 - `HR_Analytics_Report.pdf` – Complete project report.
 - `Screenshots/` – SQL query output screenshots.
 
